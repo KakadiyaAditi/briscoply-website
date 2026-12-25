@@ -1,0 +1,285 @@
+/* Brisco's blue, red and white brand palette. */
+:root {
+  --brand-navy: #103b61;
+  --brand-blue: #07568c;
+  --brand-red: #c8102e;
+  --brand-pale: #edf5fb;
+  --brand-line: #d4e3ef;
+}
+
+body {
+  background: #fff;
+  color: #334b62;
+}
+
+.site-header, .site-header.scrolled {
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid var(--brand-line);
+  box-shadow: 0 4px 20px rgba(16, 59, 97, .08);
+}
+
+/* The supplied transparent logo is shown on white for contrast. */
+.brand {
+  background: #fff;
+  border-radius: 12px;
+  padding: .2rem .6rem;
+}
+.site-header .brand { padding: 0; background: transparent; }
+.site-header .brand-logo-img { height: 76px; width: auto; max-width: 110px; }
+.site-header.scrolled .brand-logo-img { height: 60px; }
+.site-footer .brand { padding: .5rem .75rem; }
+.site-footer .footer-logo-img { height: 90px; width: auto; margin: 0; }
+.brand .brand-logo-img { filter: none; }
+.nav-link-item, .dropdown-item-link { color: var(--brand-navy); }
+.nav-link-item:hover, .nav-link-item.active, .dropdown-item-link:hover {
+  color: var(--brand-blue);
+}
+.dropdown-menu-glass, .mobile-menu {
+  background: #fff;
+  border-color: var(--brand-line);
+  box-shadow: 0 12px 32px rgba(16, 59, 97, .14);
+}
+
+/* Primary actions and small red accents follow the print palette. */
+.header-quote-btn, .button-primary, .button-emerald, .btn-briter-product,
+.btn-call-quote, .btn-submit-full, .btn-whatsapp-custom, .btn-whatsapp-direct,
+.btn-whatsapp-quote, .calc-whatsapp-btn {
+  background: var(--brand-red);
+  color: #fff;
+  border-color: var(--brand-red);
+  box-shadow: 0 5px 16px rgba(200, 16, 46, .18);
+}
+.header-quote-btn:hover, .button-primary:hover, .button-emerald:hover,
+.btn-briter-product:hover, .btn-call-quote:hover, .btn-submit-full:hover,
+.btn-whatsapp-custom:hover, .btn-whatsapp-direct:hover, .btn-whatsapp-quote:hover,
+.calc-whatsapp-btn:hover {
+  background: #a70c25;
+  color: #fff;
+  border-color: #a70c25;
+}
+.button-secondary, .btn-outline-light {
+  background: #fff;
+  color: var(--brand-blue);
+  border: 1px solid #a9c9e0;
+}
+.button-secondary:hover, .btn-outline-light:hover {
+  background: var(--brand-pale);
+  color: var(--brand-navy);
+}
+.button-dark { background: var(--brand-navy); color: #fff; }
+
+/* Full-width, image-colored banner backdrop */
+.home-banner-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 10px 0 12px;
+  background: #edf5fb;
+}
+.home-banner-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-banner-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(38px) brightness(1.08) saturate(1.12);
+  transform: scale(1.12);
+}
+.home-banner-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(242, 248, 253, .48);
+}
+.home-banner-gallery {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+.home-banner-stage {
+  position: relative;
+  width: min(100%, 78vh, 900px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.home-banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.home-banner-controls, .home-banner-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+}
+.home-banner-controls { margin-top: .45rem; }
+.home-banner-controls > button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: rgba(9, 18, 29, .72);
+  color: #fff;
+  cursor: pointer;
+}
+.home-banner-controls > button:first-child { left: clamp(1rem, 2vw, 2rem); }
+.home-banner-controls > button:last-child { right: clamp(1rem, 2vw, 2rem); }
+.home-banner-dots {
+  padding: .4rem .7rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(9, 18, 29, .72);
+}
+.home-banner-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #9da9b5;
+  cursor: pointer;
+}
+.home-banner-dots button.active {
+  width: 24px;
+  background: #ef3340;
+}
+@media (max-width: 768px) {
+  .home-banner-stage { width: 100%; }
+  .home-banner-controls { gap: .75rem; }
+  .home-banner-controls > button {
+    position: static;
+    transform: none;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.contact-page-header .eyebrow {
+  color: rgba(255, 255, 255, .82);
+  -webkit-text-fill-color: rgba(255, 255, 255, .82);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .4);
+  box-shadow: none;
+}
+.site-footer .footer-contact svg { color: #fff; }
+
+.briter-about-section, .briter-quality-section, .briter-contact-section,
+.briter-product-fullscreen-section { background: #fff; }
+.briter-features-section, .briter-products-hero-section, .briter-chat-section,
+.briter-product-fullscreen-section.alt-bg { background: #f1f7fc; }
+.briter-section-title h2, .briter-section-title p { color: var(--brand-navy); }
+.briter-section-title h2::after { background: var(--brand-red); }
+.briter-feature-card, .briter-contact-card, .quality-card-box,
+.luxury-spec-card, .luxury-product-showcase, .calc-card {
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  box-shadow: 0 8px 24px rgba(16, 59, 97, .08);
+}
+.briter-feature-card:hover, .briter-contact-card:hover, .luxury-spec-card:hover,
+.luxury-product-showcase:hover {
+  background: #fff;
+  border-color: #91bada;
+  box-shadow: 0 14px 32px rgba(16, 59, 97, .14);
+}
+.feature-icon-box, .card-icon-wrap, .spec-icon-wrap {
+  color: var(--brand-blue);
+  background: #e6f2fb;
+  border-color: #cee2f1;
+}
+.briter-about-grid { background: #f1f7fc; border-color: var(--brand-line); }
+.about-content-col h3, .briter-feature-card h3 { color: var(--brand-navy); }
+
+/* Photo-backed call to action and footer use deep blue for contrast. */
+.quote-overlay-dark { background: linear-gradient(110deg, rgba(10,44,74,.94), rgba(7,66,108,.77)); }
+.quote-box-inner h3, .quote-box-inner h3 span {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+.quote-subtext { color: #e1eef7; }
+.site-footer {
+  background: #103b61;
+  border-top: 4px solid var(--brand-red);
+  color: #e2edf7;
+}
+.site-footer p, .site-footer a, .site-footer li { color: #e2edf7; }
+.site-footer h3, .site-footer h3 span, .site-footer strong {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+.site-footer a:hover { color: #fff; }
+.site-footer .footer-bottom { border-color: rgba(255,255,255,.2); }
+
+
+.form-control, .calc-input, .calc-select {
+  background: #fff;
+  color: var(--brand-navy);
+  border-color: #b9d1e3;
+}
+.form-control:focus, .calc-input:focus, .calc-select:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(7,86,140,.14);
+}
+.badge-grade, .badge-warranty {
+  background: #fff;
+  color: var(--brand-blue);
+  border-color: #c5dbea;
+}
+.product-card-bottom-strip, .product-card__warranty-top { color: var(--brand-navy); }
+.btn-whatsapp-custom, .btn-whatsapp-direct { color: #fff; }
+.hero-title, .luxury-product-info h2 { color: var(--brand-navy); }
+.hero-title span, .luxury-product-info h2 span { color: var(--brand-red); -webkit-text-fill-color: var(--brand-red); }
+
+:focus-visible { outline: 3px solid #1679b8; outline-offset: 3px; }
+@media (max-width: 800px) {
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 768px) {
+  .site-header .brand-logo-img { height: 60px; }
+  .site-header.scrolled .brand-logo-img { height: 50px; }
+}
+@media (max-width: 640px) {
+  .site-header .brand-logo-img { height: 54px; }
+  .site-header.scrolled .brand-logo-img { height: 46px; }
+}
+
+/* Keep icons readable on the dark blue hover backgrounds. */
+.briter-feature-card:hover .feature-icon-box,
+.briter-feature-card:focus-within .feature-icon-box,
+.briter-contact-card:hover .card-icon-wrap,
+.briter-contact-card:focus-within .card-icon-wrap {
+  background: var(--brand-navy);
+  color: #fff;
+  border-color: var(--brand-navy);
+}
+
+.whatsapp-float,
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  color: #fff;
+}
+
+.button-emerald:hover,
+.button-emerald:focus-visible {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #fff;
+}

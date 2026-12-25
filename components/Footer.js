@@ -1,0 +1,101 @@
+import Link from 'next/link';
+import { Mail } from 'lucide-react';
+import { companyInfo, navItems } from '@/data/siteData';
+
+function InstagramIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+export default function Footer() {
+  return (
+    <footer id="footer" className="site-footer">
+      <div className="container">
+        <div className="footer-top-grid">
+          <div>
+            <Link href="/" className="brand footer-brand" aria-label="Brisco Home">
+              <img
+                src="/branding/BRISCO_logo_512px_transparent.png"
+              srcSet="/branding/BRISCO_logo_256px_transparent.png 256w, /branding/BRISCO_logo_512px_transparent.png 512w, /branding/BRISCO_logo_1024px_transparent.png 1024w"
+              sizes="120px"
+                alt="Brisco Logo"
+                className="brand-logo-img footer-logo-img"
+              />
+            </Link>
+
+            <p className="footer-copy">
+              {companyInfo.shortDescription}
+            </p>
+
+            {/* Extra badges commented out
+            <div className="footer-badges-strip">
+              <span className="pill emerald">IS:710 Marine</span>
+              <span className="pill emerald">IS:303 BWR</span>
+            </div>
+            */}
+          </div>
+
+          <div className="footer-column">
+            <h3>Quick Links</h3>
+            <ul className="footer-links">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer-column">
+            <h3>Products</h3>
+            <ul className="footer-links">
+              <li>
+                <Link href="/products#brisco-gold">
+                  <span>Brisco BWR</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-column">
+            <h3>Contact Us</h3>
+            <ul className="footer-contact">
+              <li>
+                <Mail size={18} />
+                <a href={companyInfo.emailLink}>{companyInfo.email}</a>
+              </li>
+              <li>
+                <InstagramIcon size={18} />
+                <a href={companyInfo.instagramLink} target="_blank" rel="noreferrer">
+                  Instagram: {companyInfo.instagramHandle}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p className="copyright">© 2026 <strong>{companyInfo.name}</strong> | All Rights Reserved</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
