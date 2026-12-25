@@ -52,11 +52,11 @@ export default function HomePage() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [currentSlide]);
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
@@ -70,7 +70,7 @@ export default function HomePage() {
         </div>
         <div className="home-banner-gallery">
           <div className="home-banner-stage">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.img
                 key={currentSlide}
                 src={heroSlides[currentSlide].image}
@@ -78,7 +78,7 @@ export default function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.65, ease: "easeInOut" }}
                 className="home-banner-image"
               />
             </AnimatePresence>
