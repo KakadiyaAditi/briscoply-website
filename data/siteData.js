@@ -153,13 +153,13 @@ export const qualityPolicy = {
 
 // Hero Sliders in exact requested sequence
 export const heroSlides = [
-  { id: 1, image: '/images/home-banners-v2/brisco-banner-1.webp', alt: "Quality you can trust, always — Brisco manufacturing process" },
-  { id: 2, image: '/images/home-banners-v2/brisco-banner-2.webp', alt: "Why choose Brisco Plywood" },
-  { id: 3, image: '/images/home-banners-v2/brisco-banner-3.webp', alt: "Built to withstand every challenge" },
-  { id: 4, image: '/images/home-banners-v2/brisco-banner-4.webp', alt: "Precision that builds perfection" },
-  { id: 5, image: '/images/home-banners-v2/brisco-banner-5.webp', alt: "Built to withstand every challenge — plywood panels" },
-  { id: 6, image: '/images/home-banners-v2/brisco-banner-6.webp', alt: "Which one’s for you? Brisco plywood" },
-  { id: 7, image: '/images/home-banners-v2/brisco-banner-7.webp', alt: "One nail, zero crack — nail holding strength" },
+  { id: 1, image: '/images/home-banners/01.jpg.jpeg', alt: 'Quality you can trust always' },
+  { id: 2, image: '/images/home-banners/02.jpg.jpeg', alt: 'Why choose Brisco Plywood' },
+  { id: 3, image: '/images/home-banners/03.jpg.jpeg', alt: 'Built to withstand every challenge' },
+  { id: 4, image: '/images/home-banners/04.jpg.jpeg', alt: 'Precision that builds perfection' },
+  { id: 5, image: '/images/home-banners/05.jpg.jpeg', alt: 'Engineered strength for a longer life' },
+  { id: 6, image: '/images/home-banners/06.jpg.jpeg', alt: 'The plywood of Northeast' },
+  { id: 7, image: '/images/home-banners/07.jpg.jpeg', alt: 'One nail, zero crack' },
 ];
 
 // Products Collection (Exact match to Briterply.com/products)

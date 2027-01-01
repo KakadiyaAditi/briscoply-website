@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   CheckCheck,
   Droplet,
@@ -28,11 +28,11 @@ const featureIconMap = {
   Flame: <Flame size={28} className="feature-icon-svg" />,
 };
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 35 },
+const fadeInFromSide = {
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
   },
 };
@@ -49,40 +49,59 @@ const staggerContainer = {
 
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [slideReady, setSlideReady] = useState(true);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!slideReady || reduceMotion) return;
     const timer = setTimeout(() => {
+      setSlideReady(false);
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
+    }, 4000);
     return () => clearTimeout(timer);
-  }, [currentSlide]);
+  }, [currentSlide, slideReady, reduceMotion]);
 
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  const showSlide = (index) => {
+    const next = (index + heroSlides.length) % heroSlides.length;
+    if (next === currentSlide) return;
+    setSlideReady(false);
+    setCurrentSlide(next);
+  };
+  const nextSlide = () => showSlide(currentSlide + 1);
+  const prevSlide = () => showSlide(currentSlide - 1);
 
   return (
     <>
       {/* Homepage banner gallery */}
       <section id="hero" className="home-banner-section" aria-label="Brisco plywood banners">
-        <div className="home-banner-backdrop" aria-hidden="true">
-          <img src={heroSlides[currentSlide].image} alt="" />
-        </div>
         <div className="home-banner-gallery">
-          <div className="home-banner-stage">
-            <AnimatePresence mode="sync">
-              <motion.img
-                key={currentSlide}
-                src={heroSlides[currentSlide].image}
-                alt={heroSlides[currentSlide].alt}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.65, ease: "easeInOut" }}
-                className="home-banner-image"
-              />
-            </AnimatePresence>
-          </div>
+          <AnimatePresence initial={false} mode="wait">
+            <motion.div
+              key={currentSlide}
+              style={{ position: 'relative', isolation: 'isolate' }}
+              variants={{
+                hidden: { opacity: 0 },
+                visible: { opacity: 1, transition: { duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.5, ease: 'easeInOut' } },
+              }}
+              initial="hidden"
+              animate="visible"
+              exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.8, ease: 'easeInOut' } }}
+              onAnimationComplete={(animation) => {
+                if (animation === 'visible') setSlideReady(true);
+              }}
+            >
+              <div className="home-banner-backdrop" aria-hidden="true">
+                <img src={heroSlides[currentSlide].image} alt="" />
+              </div>
+              <div className="home-banner-stage">
+                <img
+                  src={heroSlides[currentSlide].image}
+                  alt={heroSlides[currentSlide].alt}
+                  className="home-banner-image"
+                />
+              </div>
+            </motion.div>
+          </AnimatePresence>
           <div className="home-banner-controls">
             <button type="button" onClick={prevSlide} aria-label="Previous banner"><ChevronLeft size={20} /></button>
             <div className="home-banner-dots" aria-label="Choose a banner">
@@ -93,7 +112,7 @@ export default function HomePage() {
                   className={index === currentSlide ? 'active' : ''}
                   aria-label={`Show banner ${index + 1}`}
                   aria-current={index === currentSlide ? 'true' : undefined}
-                  onClick={() => setCurrentSlide(index)}
+                  onClick={() => showSlide(index)}
                 />
               ))}
             </div>
@@ -128,8 +147,8 @@ export default function HomePage() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             >
               <motion.h3
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
@@ -138,8 +157,8 @@ export default function HomePage() {
 
               <motion.p
                 className="about-lead-p"
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
@@ -162,7 +181,7 @@ export default function HomePage() {
                 {aboutPoints.map((point) => (
                   <motion.li
                     key={point}
-                    variants={fadeInUp}
+                    variants={fadeInFromSide}
                     whileHover={{ x: 5 }}
                     transition={{ type: 'spring', stiffness: 400 }}
                   >
@@ -174,8 +193,8 @@ export default function HomePage() {
 
               <motion.p
                 className="about-closing-p"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, x: 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
               >
@@ -194,8 +213,8 @@ export default function HomePage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -214,7 +233,7 @@ export default function HomePage() {
               <motion.div
                 key={feature.id}
                 className="briter-feature-card"
-                variants={fadeInUp}
+                variants={fadeInFromSide}
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
               >
@@ -242,8 +261,8 @@ export default function HomePage() {
         <div className="container quote-container">
           <motion.div
             className="quote-box-inner"
-            initial={{ opacity: 0, scale: 0.94 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: -36, scale: 0.94 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -269,8 +288,8 @@ export default function HomePage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -324,8 +343,8 @@ export default function HomePage() {
           <div className="briter-chat-grid">
             <motion.div
               className="chat-icon-col"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -36, scale: 0.8 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
@@ -369,8 +388,8 @@ export default function HomePage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -389,7 +408,7 @@ export default function HomePage() {
             >
               <motion.div
                 className="briter-contact-card"
-                variants={fadeInUp}
+                variants={fadeInFromSide}
                 whileHover={{ x: 6 }}
               >
                 <div className="card-icon-wrap">
@@ -408,8 +427,8 @@ export default function HomePage() {
             {/* Form Column */}
             <motion.div
               className="contact-form-col"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 36 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.15 }}
             >

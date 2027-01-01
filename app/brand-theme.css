@@ -74,7 +74,7 @@ body {
   overflow: hidden;
   isolation: isolate;
   padding: 10px 0 12px;
-  background: #edf5fb;
+  background: #fff;
 }
 .home-banner-backdrop {
   position: absolute;

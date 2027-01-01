@@ -14,11 +14,11 @@ const featureIconMap = {
   Flame: <Flame size={30} className="feature-icon-svg" />,
 };
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+const fadeInFromSide = {
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
@@ -41,8 +41,8 @@ export default function FeaturesEngineeringPage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -61,7 +61,7 @@ export default function FeaturesEngineeringPage() {
               <motion.div
                 key={feature.id}
                 className="briter-feature-card"
-                variants={fadeInUp}
+                variants={fadeInFromSide}
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
               >
@@ -76,8 +76,8 @@ export default function FeaturesEngineeringPage() {
 
           <motion.div
             style={{ marginTop: '3.5rem', textAlign: 'center', display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >

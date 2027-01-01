@@ -5,11 +5,11 @@ import { Mail } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import { companyInfo } from '@/data/siteData';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+const fadeInFromSide = {
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
@@ -31,22 +31,22 @@ export default function ContactPage() {
         <div className="container">
           <motion.span
             className="eyebrow eyebrow-dark"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
             {companyInfo.name}
           </motion.span>
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             Get In Touch
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             Ready to start your project? Contact us today!
@@ -60,8 +60,8 @@ export default function ContactPage() {
           <div className="briter-chat-grid">
             <motion.div
               className="chat-icon-col"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: -36, scale: 0.8 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
@@ -105,8 +105,8 @@ export default function ContactPage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
@@ -125,7 +125,7 @@ export default function ContactPage() {
             >
               <motion.div
                 className="briter-contact-card"
-                variants={fadeInUp}
+                variants={fadeInFromSide}
                 whileHover={{ x: 6 }}
               >
                 <div className="card-icon-wrap">
@@ -144,8 +144,8 @@ export default function ContactPage() {
             {/* Form Column */}
             <motion.div
               className="contact-form-col"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -36 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.15 }}
             >

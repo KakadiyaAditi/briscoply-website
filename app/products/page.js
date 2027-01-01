@@ -15,11 +15,11 @@ import {
 } from 'lucide-react';
 import { products, companyInfo } from '@/data/siteData';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 25 },
+const fadeInFromSide = {
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
@@ -45,8 +45,8 @@ export default function ProductsPage() {
           {/* Breadcrumbs */}
           <motion.div
             className="breadcrumbs-wrap"
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
             <nav aria-label="breadcrumb">
@@ -67,24 +67,24 @@ export default function ProductsPage() {
           <div className="products-hero-content text-center">
             <motion.h1
               className="hero-title"
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 36 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.1 }}
             >
               Our Plywood Collection<span>.</span>
             </motion.h1>
             <motion.p
               className="hero-subtitle"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -36 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.2 }}
             >
               Engineered for strength, precision, and lasting durability.
             </motion.p>
             <motion.div
               className="hero-description-block"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 36 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.3 }}
             >
               <p>
@@ -99,8 +99,8 @@ export default function ProductsPage() {
 
             <motion.div
               className="hero-cta-buttons"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -36 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.4 }}
             >
               <motion.a

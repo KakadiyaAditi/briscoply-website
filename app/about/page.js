@@ -5,11 +5,11 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCheck, ShieldCheck, Mail } from 'lucide-react';
 import { companyInfo, aboutPoints, qualityPolicy } from '@/data/siteData';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
+const fadeInFromSide = {
+  hidden: { opacity: 0, x: -40 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
@@ -53,8 +53,8 @@ export default function AboutPage() {
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             >
               <motion.h3
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
@@ -62,8 +62,8 @@ export default function AboutPage() {
               </motion.h3>
               <motion.p
                 className="about-lead-p"
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
@@ -86,7 +86,7 @@ export default function AboutPage() {
                 {aboutPoints.map((point) => (
                   <motion.li
                     key={point}
-                    variants={fadeInUp}
+                    variants={fadeInFromSide}
                     whileHover={{ x: 5 }}
                     transition={{ type: 'spring', stiffness: 400 }}
                   >
@@ -98,8 +98,8 @@ export default function AboutPage() {
 
               <motion.p
                 className="about-closing-p"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, x: 36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.25 }}
               >
@@ -111,8 +111,8 @@ export default function AboutPage() {
 
               <motion.div
                 style={{ marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -36 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.35 }}
               >
@@ -142,8 +142,8 @@ export default function AboutPage() {
         <div className="container">
           <motion.div
             className="briter-section-title"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 36 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
